@@ -1,12 +1,12 @@
-# import numpy as np
+import numpy as np
 
 def give_bmi(height: list[int | float], weight: list[int | float])-> list[int | float]:
     """ This function take 2 lists of integers or floats in input and returns a list
     of BMI value. """
     if len(height) != len(weight):
         raise AssertionError("The length of list are not equal.")
-    # if not all ((np.issubdtype(height.dtype, np.number) and np.issubdtype(weight.dtype, np.number))):
-    if not all (isinstance(x, (int, float)) for lst in (height, weight) for x in lst):
+    if not all ((np.issubdtype(height.dtype, np.number) and np.issubdtype(weight.dtype, np.number))):
+    # if not all (isinstance(x, (int, float)) for lst in (height, weight) for x in lst):
         raise AssertionError(f"The type of values must be {int} or {float}.")
 
     res = []
@@ -22,8 +22,8 @@ def apply_limit(bmi: list[int | float], limit: int)-> list[bool]:
     """ This function accepts a list of integers or floats and 
     an integer representing a limit as parameters. It returns a 
     list of booleans (True if above the limit)."""
-    # if not all ((np.issubdtype(height.dtype, np.number) and np.issubdtype(weight.dtype, np.number))):
-    if not all (isinstance(x, (int, float)) for x in (bmi)):
+    if not all ((np.issubdtype(height.dtype, np.number) and np.issubdtype(weight.dtype, np.number))):
+    # if not all (isinstance(x, (int, float)) for x in (bmi)):
         raise AssertionError(f"The type of values in list must be {int} or {float}.")
     if not isinstance(limit, int):
         raise AssertionError(f"The type of limit must be {int}")
